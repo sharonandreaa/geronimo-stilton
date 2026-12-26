@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Geronimo Stilton | My World</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NEWSPAPER OPENING -->
+
+    <section id="newspaperIntro">
+
+        <div class="opening-newspaper">
+
+            <div class="newspaper-edition">
+                NEW MOUSE CITY • SPECIAL EDITION
+            </div>
+
+            <h1 class="newspaper-title">
+                The Rodent's Gazette
+            </h1>
+
+            <div class="newspaper-date">
+                EST. 1924 — THE VOICE OF NEW MOUSE CITY
+            </div>
+
+            <h2 class="newspaper-headline">
+                The Mouse Behind the Stories
+            </h2>
+
+            <p class="newspaper-subtitle">
+                An extraordinary life of words, whiskers and adventures.
+            </p>
+
+            <div class="newspaper-columns">
+
+                <article class="newspaper-article">
+
+                    <h3>A Journalist's Journey</h3>
+
+                    <p>
+                        In the heart of New Mouse City lives an
+                        extraordinary mouse with an extraordinary
+                        talent for storytelling.
+                    </p>
+
+                    <p>
+                        As editor-in-chief of The Rodent's Gazette,
+                        Geronimo Stilton has dedicated his life to
+                        uncovering stories worth telling.
+                    </p>
+
+                    <hr>
+
+                    <h3>Beyond the Headlines</h3>
+
+                    <p>
+                        Behind every newspaper lies a world of
+                        curiosity, friendship and unexpected adventures.
+                    </p>
+
+                </article>
+
+                <div class="portrait-column">
+
+                    <button id="portraitFrame" type="button" aria-label="Click to bring Geronimo to life">
+
+                        <img id="newspaperGeronimo" src="./assets/characters/geronimo.png"
+                            alt="Geronimo Stilton's newspaper portrait">
+
+                        <span id="speechCloud">
+                            Psst... click on me!
+                        </span>
+
+                    </button>
+
+                    <p class="portrait-caption">
+                        Geronimo Stilton — Editor-in-Chief
+                    </p>
+
+                </div>
+
+                <article class="newspaper-article">
+
+                    <h3>Adventure Awaits!</h3>
+
+                    <p>
+                        From mysterious discoveries to journeys
+                        across distant lands, Geronimo's adventures
+                        are anything but ordinary.
+                    </p>
+
+                    <p>
+                        Although he prefers a quiet afternoon with
+                        a good book, adventure always seems to
+                        find him.
+                    </p>
+
+                    <hr>
+
+                    <h3>An Exclusive Invitation</h3>
+
+                    <p>
+                        Today, our readers are invited to step
+                        beyond the printed page and discover
+                        the world of Geronimo Stilton.
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="newspaper-footer">
+                Every great adventure begins with a story.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- NEW MOUSE CITY -->
+
+    <section id="intro">
+
+        <div class="background"></div>
+
+        <div class="character-container">
+
+            <img id="geronimo" src="./assets/characters/geronimo.png" alt="Geronimo Stilton">
+
+        </div>
+
+        <div class="welcome-text">
+
+            <div class="paper-banner">
+
+                <div class="newspaper-masthead">
+                    THE NEW MOUSE CITY CHRONICLE
+                </div>
+
+                <h1>Welcome to My World!</h1>
+
+                <p>
+                    Every adventure begins with a story.
+                </p>
+
+                <button id="enterButton">
+                    ENTER MY WORLD →
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- OFFICE SCENE -->
+
+
+    <!-- ===================================
+     INTERACTIVE OFFICE
+=================================== -->
+
+    <section id="office">
+
+        <div class="office-background"></div>
+
+        <img id="officeGeronimo" src="./assets/characters/geronimo.png" alt="Geronimo Stilton">
+
+        <!-- Welcome speech cloud -->
+
+        <div id="officeWelcome" class="green-cloud">
+
+            Welcome to my office!
+
+            <br><br>
+
+            Explore my desk, bookshelf, map and
+            treasure chest to uncover my story.
+
+            <button id="dismissWelcome">
+                Let's explore!
+            </button>
+
+        </div>
+
+
+        <!-- Writing desk -->
+
+        <button class="office-hotspot desk-hotspot" data-section="profile" aria-label="Behind the Headlines">
+            <span class="green-cloud object-label">
+                Behind the Headlines
+            </span>
+        </button>
+
+
+        <!-- Bookshelf -->
+
+        <button class="office-hotspot bookshelf-hotspot" data-section="books" aria-label="The Literary Universe">
+            <span class="green-cloud object-label">
+                The Literary Universe
+            </span>
+        </button>
+
+
+        <!-- Adventure map -->
+
+        <button class="office-hotspot map-hotspot" data-section="adventures" aria-label="Beyond Mouse Island">
+            <span class="green-cloud object-label">
+                Beyond Mouse Island
+            </span>
+        </button>
+
+
+        <!-- Treasure chest -->
+
+        <button class="office-hotspot treasure-hotspot" data-section="secrets" aria-label="The Stilton Secrets">
+            <span class="green-cloud object-label">
+                The Stilton Secrets
+            </span>
+        </button>
+
+
+        <!-- Exploration instruction -->
+
+        <div id="exploreHint" class="green-cloud">
+            Explore the glowing objects!
+        </div>
+
+    </section>
+
+
+    <!-- ===================================
+     INTERACTIVE PORTFOLIO OVERLAY
+=================================== -->
+
+    <dialog id="portfolioOverlay">
+
+        <div id="portfolioPanel">
+
+            <button id="closePortfolio" class="green-cloud" aria-label="Return to office">
+                ← Back to Office
+            </button>
+
+            <div id="portfolioContent"></div>
+
+            <div class="page-navigation">
+
+                <button id="previousPage" class="green-cloud">
+                    ← Previous
+                </button>
+
+                <span id="pageNumber"></span>
+
+                <button id="nextPage" class="green-cloud">
+                    Next →
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+
+    <!-- SOUND CONTROL -->
+
+    <button id="soundToggle">
+        🔊 Sound On
+    </button>
+
+    <audio id="introSound" src="./assets/sounds/intro.mp3" preload="none"></audio>
+
+    <audio id="footstepSound" src="./assets/sounds/footsteps.mp3" preload="none" loop></audio>
+
+
+    <!-- GSAP -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

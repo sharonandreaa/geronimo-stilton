@@ -1,0 +1,2972 @@
+
+/* ===================================
+   1. GENERAL STYLING
+=================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    font-family: Georgia, serif;
+    background: #FFF9E7;
+}
+
+button {
+    font-family: Georgia, serif;
+}
+
+
+/* ===================================
+   2. OPENING NEWSPAPER
+=================================== */
+
+#newspaperIntro {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #d8c5a2;
+
+    overflow: hidden;
+    z-index: 30;
+}
+
+.opening-newspaper {
+    position: relative;
+
+    width: 94%;
+    height: 94%;
+
+    padding: 2vh 4vw;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #f4e8cc,
+            #dfcba5
+        );
+
+    color: #493722;
+
+    border: 5px double #8b7352;
+
+    box-shadow:
+        0 0 40px rgba(65, 43, 20, 0.3),
+        inset 0 0 60px rgba(110, 78, 40, 0.12);
+
+    display: flex;
+    flex-direction: column;
+
+    text-align: center;
+}
+
+.newspaper-edition {
+    font-size: clamp(8px, 1vw, 14px);
+    letter-spacing: 4px;
+
+    padding: 5px;
+}
+
+.newspaper-title {
+    font-size: clamp(28px, 5.5vw, 85px);
+    font-weight: bold;
+
+    border-top: 4px double #71583b;
+    border-bottom: 4px double #71583b;
+
+    padding: 8px 0;
+}
+
+.newspaper-date {
+    font-size: clamp(8px, 0.9vw, 13px);
+    letter-spacing: 2px;
+
+    padding: 7px;
+    border-bottom: 1px solid #907654;
+}
+
+.newspaper-headline {
+    font-size: clamp(20px, 3.5vw, 50px);
+
+    margin-top: 12px;
+}
+
+.newspaper-subtitle {
+    font-size: clamp(10px, 1.3vw, 18px);
+    font-style: italic;
+
+    margin: 6px 0 18px;
+}
+
+.newspaper-columns {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+
+    gap: 2.5vw;
+
+    flex: 1;
+    min-height: 0;
+}
+
+.newspaper-article {
+    text-align: justify;
+    overflow: hidden;
+}
+
+.newspaper-article h3 {
+    font-size: clamp(12px, 1.6vw, 24px);
+
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.newspaper-article p {
+    font-size: clamp(10px, 1.15vw, 18px);
+    line-height: 1.65;
+
+    margin-bottom: 14px;
+}
+
+.newspaper-article hr {
+    border: none;
+    border-top: 1px solid #a28b68;
+
+    margin: 15px 0;
+}
+
+.portrait-column {
+    display: flex;
+    flex-direction: column;
+
+    min-height: 0;
+}
+
+#portraitFrame {
+    position: relative;
+
+    flex: 1;
+    min-height: 0;
+
+    border: 3px double #806747;
+
+    background:
+        radial-gradient(
+            ellipse,
+            #e8d8b7,
+            #c8b18a
+        );
+
+    overflow: hidden;
+}
+
+#newspaperGeronimo {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    filter:
+        sepia(1)
+        saturate(0.35)
+        contrast(0.9);
+}
+
+.portrait-caption {
+    font-size: clamp(9px, 1vw, 15px);
+    font-style: italic;
+
+    padding: 8px 0;
+}
+
+.newspaper-footer {
+    border-top: 3px double #806747;
+
+    padding-top: 10px;
+
+    font-size: clamp(10px, 1.2vw, 18px);
+    font-style: italic;
+}
+
+
+/* ===================================
+   3. NEW MOUSE CITY
+=================================== */
+
+#intro {
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+
+    overflow: hidden;
+}
+
+.background {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    background-image:
+        url("./assets/backgrounds/new-mouse-city.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    filter:
+        brightness(0.80)
+        saturate(0.65);
+}
+
+.character-container {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding-top: 3vh;
+
+    pointer-events: none;
+}
+
+#geronimo {
+    position: relative;
+
+    width: min(75vw, 680px);
+    height: auto;
+    max-height: 82vh;
+
+    object-fit: contain;
+
+    transform: scale(5);
+    transform-origin: center center;
+
+    opacity: 0;
+
+    filter:
+        saturate(0.85)
+        brightness(0.97);
+
+    z-index: 2;
+}
+
+
+/* ===================================
+   4. WELCOME NEWSPAPER BANNER
+=================================== */
+
+.welcome-text {
+    position: absolute;
+
+    bottom: 5%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: min(90%, 650px);
+
+    text-align: center;
+
+    opacity: 0;
+
+    z-index: 5;
+}
+
+.paper-banner {
+    padding: 20px 30px;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #fff1ce,
+            #ddc399
+        );
+
+    border: 5px double #947347;
+
+    color: #594326;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.25);
+
+    transform: scale(0.15) rotate(-15deg);
+
+    filter: blur(3px);
+
+    opacity: 0;
+}
+
+.newspaper-masthead {
+    font-size: 12px;
+
+    letter-spacing: 3px;
+
+    border-bottom: 1px solid #a98b5f;
+
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+}
+
+.paper-banner h1 {
+    font-size: clamp(25px, 3vw, 42px);
+
+    margin-bottom: 8px;
+}
+
+.paper-banner p {
+    font-size: 16px;
+    font-style: italic;
+
+    margin-bottom: 18px;
+}
+
+
+/* ===================================
+   5. ENTER MY WORLD BUTTON
+=================================== */
+
+#enterButton {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            #345b40,
+            #203e2c
+        );
+
+    color: #fff0ce;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    padding: 16px 30px;
+
+    border: 2px solid #c6a66a;
+    border-radius: 6px;
+
+    box-shadow:
+        0 0 0 3px #294a35,
+        0 5px 15px rgba(0, 0, 0, 0.25);
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+
+    animation:
+        invitationGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes invitationGlow {
+
+    0%, 100% {
+        box-shadow:
+            0 0 0 3px #294a35,
+            0 0 8px rgba(198, 166, 106, 0.2);
+    }
+
+    50% {
+        box-shadow:
+            0 0 0 3px #294a35,
+            0 0 22px rgba(198, 166, 106, 0.8);
+    }
+
+}
+
+#enterButton:hover {
+    animation: none;
+
+    background: #416b48;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 0 3px #345b40,
+        0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+
+/* Golden shine */
+
+#enterButton::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+
+    width: 60%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            110deg,
+            transparent,
+            rgba(255, 235, 180, 0.5),
+            transparent
+        );
+
+    transform: skewX(-25deg);
+
+    animation:
+        goldenShine 3s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+@keyframes goldenShine {
+
+    0%, 20% {
+        left: -100%;
+    }
+
+    65%, 100% {
+        left: 150%;
+    }
+
+}
+
+
+/* ===================================
+   6. OFFICE SCENE
+=================================== */
+
+#office {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    overflow: hidden;
+
+    opacity: 0;
+    visibility: hidden;
+
+    z-index: 10;
+}
+
+.office-background {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    background-image:
+        url("./assets/backgrounds/rodent-gazette.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    filter:
+        brightness(0.80)
+        saturate(0.65);
+}
+
+#officeGeronimo {
+    position: absolute;
+
+    left: 15%;
+    bottom: 15%;
+
+    width: 16vw;
+    height: auto;
+
+    transform-origin: bottom center;
+
+    opacity: 0;
+
+    filter:
+        saturate(0.85)
+        brightness(0.97);
+
+    z-index: 2;
+
+    pointer-events: none;
+}
+
+
+/* ===================================
+   7. SOUND BUTTON
+=================================== */
+
+#soundToggle {
+    position: fixed;
+
+    top: 20px;
+    right: 20px;
+
+    background: rgba(245, 230, 199, 0.9);
+
+    color: #594326;
+
+    border: 1px solid #a98b5f;
+    border-radius: 20px;
+
+    padding: 10px 16px;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    z-index: 50;
+}
+
+
+/* ===================================
+   8. SMALLER SCREENS
+=================================== */
+
+@media (max-width: 600px) {
+
+    .opening-newspaper {
+        padding: 2vh 4vw;
+    }
+
+    .newspaper-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .newspaper-article {
+        display: none;
+    }
+
+    .paper-banner {
+        padding: 15px;
+    }
+
+    .newspaper-masthead {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    #enterButton {
+        font-size: 12px;
+        padding: 13px 20px;
+    }
+
+    #soundToggle {
+        top: 8px;
+        right: 8px;
+        font-size: 10px;
+    }
+
+}
+
+/* ===================================
+   REFINED NEWSPAPER DESIGN
+=================================== */
+
+.opening-newspaper {
+    width: 92%;
+    height: 92%;
+
+    max-width: 1400px;
+
+    padding: 2.5vh 3vw;
+
+    border: 4px double #8b7352;
+}
+
+.newspaper-edition {
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 6px;
+}
+
+.newspaper-title {
+    font-size: clamp(30px, 4.5vw, 68px);
+    letter-spacing: -1px;
+    line-height: 1.1;
+}
+
+.newspaper-date {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.newspaper-headline {
+    font-size: clamp(22px, 2.8vw, 42px);
+    letter-spacing: -0.5px;
+    font-weight: 600;
+    margin-top: 16px;
+}
+
+.newspaper-subtitle {
+    font-size: clamp(12px, 1.2vw, 17px);
+    letter-spacing: 0;
+    margin: 8px 0 24px;
+}
+
+
+/* Newspaper columns */
+
+.newspaper-columns {
+    grid-template-columns: 1fr 1.3fr 1fr;
+    gap: 2.5vw;
+}
+
+.newspaper-article {
+    text-align: left;
+}
+
+.newspaper-article h3 {
+    font-size: clamp(14px, 1.5vw, 22px);
+    letter-spacing: -0.3px;
+    line-height: 1.3;
+    text-align: left;
+
+    margin-bottom: 12px;
+}
+
+.newspaper-article p {
+    font-size: clamp(12px, 1.15vw, 17px);
+    line-height: 1.65;
+
+    letter-spacing: 0;
+    word-spacing: 0;
+
+    text-align: left;
+    margin-bottom: 16px;
+}
+
+.newspaper-article hr {
+    margin: 20px 0;
+}
+
+
+/* Geronimo's portrait */
+
+#portraitFrame {
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    background: radial-gradient(
+        ellipse at center,
+        #eddfc2,
+        #cdb58f
+    );
+}
+
+#newspaperGeronimo {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 85%;
+    height: 90%;
+
+    transform: translate(-50%, -50%);
+
+    object-fit: contain;
+    object-position: center;
+
+    filter:
+        sepia(0.85)
+        saturate(0.45)
+        contrast(0.95);
+}
+
+.portrait-caption {
+    font-size: 13px;
+    letter-spacing: 0;
+    padding: 10px 0;
+}
+
+.newspaper-footer {
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+@media (max-width: 600px) {
+    .newspaper-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* ===================================
+   INTERACTIVE NEWSPAPER PORTRAIT
+=================================== */
+
+#portraitFrame {
+    position: relative;
+
+    width: 100%;
+    min-height: 0;
+
+    padding: 0;
+
+    cursor: pointer;
+
+    font-family: Georgia, serif;
+}
+
+
+/* Geronimo's portrait */
+
+#newspaperGeronimo {
+    position: absolute;
+
+    top: 58%;
+    left: 50%;
+
+    width: 85%;
+    height: 78%;
+
+    transform: translate(-50%, -50%);
+
+    object-fit: contain;
+    object-position: center;
+
+    filter:
+        sepia(0.85)
+        saturate(0.45)
+        contrast(0.95);
+
+    pointer-events: none;
+}
+
+
+/* ===================================
+   FLOATING SPEECH CLOUD
+=================================== */
+
+#speechCloud {
+    position: absolute;
+
+    top: 5%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: max-content;
+    max-width: 90%;
+
+    padding: 14px 22px;
+
+    background: #fff4da;
+
+    color: #594326;
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(10px, 1.1vw, 16px);
+
+    font-style: italic;
+    font-weight: bold;
+
+    letter-spacing: 0;
+
+    border: 1.5px solid #bc995e;
+
+    border-radius:
+        48% 45% 43% 40% /
+        55% 52% 48% 45%;
+
+    z-index: 5;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    animation:
+        cloudAppear 0.7s ease-out 1s forwards,
+        cloudGlow 2.5s ease-in-out 1s infinite;
+}
+
+
+/* Large thought bubble circle */
+
+#speechCloud::before {
+    content: "";
+
+    position: absolute;
+
+    bottom: -13px;
+    left: 65%;
+
+    width: 12px;
+    height: 12px;
+
+    background: #fff4da;
+
+    border: 1px solid #bc995e;
+    border-radius: 50%;
+}
+
+
+/* Small thought bubble circle */
+
+#speechCloud::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: -24px;
+    left: 60%;
+
+    width: 6px;
+    height: 6px;
+
+    background: #fff4da;
+
+    border: 1px solid #bc995e;
+    border-radius: 50%;
+}
+
+
+/* Cloud gradually appears */
+
+@keyframes cloudAppear {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+/* Golden glow and floating motion */
+
+@keyframes cloudGlow {
+
+    0%, 100% {
+
+        transform: translate(-50%, 0);
+
+        box-shadow:
+            0 0 8px rgba(198, 166, 106, 0.2);
+
+    }
+
+    50% {
+
+        transform: translate(-50%, -5px);
+
+        box-shadow:
+            0 0 25px rgba(198, 166, 106, 0.8);
+
+    }
+
+}
+
+
+/* Hover interaction */
+
+#portraitFrame:hover #speechCloud {
+
+    background: #fff8e8;
+
+    color: #345b40;
+
+}
+
+
+/* Keyboard accessibility */
+
+#portraitFrame:focus-visible {
+
+    outline: 3px solid #c6a66a;
+
+    outline-offset: 4px;
+
+}
+
+
+/* Stop the cloud animation after clicking */
+
+#portraitFrame.activated #speechCloud {
+
+    animation: none;
+
+    opacity: 0;
+
+}
+
+#portraitFrame.activated {
+
+    cursor: default;
+
+}
+
+
+
+/* ===================================
+   9. SIGNATURE GREEN GLOWING CLOUDS
+=================================== */
+
+.green-cloud {
+    position: relative;
+
+    background: linear-gradient(
+        135deg,
+        #345b40,
+        #203e2c
+    );
+
+    color: #fff0ce;
+
+    border: 1.5px solid #c6a66a;
+    border-radius: 28px;
+
+    padding: 14px 22px;
+
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 14px;
+
+    line-height: 1.5;
+    text-align: center;
+
+    box-shadow:
+        0 0 12px rgba(198, 166, 106, 0.4);
+
+    animation:
+        greenCloudGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes greenCloudGlow {
+
+    0%, 100% {
+        box-shadow:
+            0 0 8px rgba(198, 166, 106, 0.3);
+    }
+
+    50% {
+        box-shadow:
+            0 0 24px rgba(198, 166, 106, 0.85);
+    }
+
+}
+
+button.green-cloud {
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button.green-cloud:hover {
+    background: #416b48;
+}
+
+button.green-cloud:disabled {
+    opacity: 0.35;
+    cursor: default;
+    animation: none;
+}
+
+
+/* Make the original newspaper cloud green too */
+
+#speechCloud,
+#speechCloud::before,
+#speechCloud::after {
+    background: #294a35;
+    color: #fff0ce;
+    border-color: #c6a66a;
+}
+
+#portraitFrame:hover #speechCloud {
+    background: #416b48;
+    color: #fff0ce;
+}
+
+
+/* ===================================
+   10. OFFICE WELCOME CLOUD
+=================================== */
+
+#officeWelcome {
+    position: absolute;
+
+    left: 65%;
+    bottom: 43%;
+
+    transform: translateX(-50%);
+
+    width: min(280px, 80vw);
+
+    padding: 20px;
+
+    z-index: 20;
+
+    opacity: 0;
+    visibility: hidden;
+}
+
+#officeWelcome::before,
+#officeWelcome::after {
+    content: "";
+
+    position: absolute;
+
+    background: #294a35;
+
+    border: 1px solid #c6a66a;
+    border-radius: 50%;
+}
+
+#officeWelcome::before {
+    width: 13px;
+    height: 13px;
+
+    bottom: -18px;
+    left: 50%;
+}
+
+#officeWelcome::after {
+    width: 7px;
+    height: 7px;
+
+    bottom: -30px;
+    left: 47%;
+}
+
+#dismissWelcome {
+    display: block;
+
+    margin: 15px auto 0;
+
+    padding: 8px 16px;
+
+    background: #f0dfb8;
+
+    color: #294a35;
+
+    border: 1px solid #c6a66a;
+    border-radius: 20px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+/* ===================================
+   11. INTERACTIVE OBJECTS
+=================================== */
+
+.office-hotspot {
+    position: absolute;
+
+    background: transparent;
+
+    border: 2px solid transparent;
+    border-radius: 15px;
+
+    padding: 0;
+
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+
+    z-index: 5;
+
+    transition:
+        border-color 0.4s,
+        box-shadow 0.4s,
+        background 0.4s;
+}
+
+
+/* Writing desk */
+
+.desk-hotspot {
+    left: 54.5%;
+    top: 76%;
+
+    width: 19%;
+    height: 13%;
+}
+
+
+/* Bookshelf */
+
+.bookshelf-hotspot {
+    left: 35%;
+    top: 34%;
+
+    width: 15%;
+    height: 47%;
+}
+
+
+/* Framed adventure map */
+
+.map-hotspot {
+    left: 1%;
+    top: 46%;
+
+    width: 13%;
+    height: 18%;
+}
+
+
+/* Treasure chest */
+
+.treasure-hotspot {
+    left: 4%;
+    top: 72%;
+
+    width: 11%;
+    height: 16%;
+}
+
+
+/* Subtle indication of interactive objects */
+
+.office-hotspot.ready {
+    opacity: 1;
+    visibility: visible;
+
+    animation:
+        objectInvitation 3s ease-in-out infinite;
+}
+
+@keyframes objectInvitation {
+
+    0%, 100% {
+        box-shadow:
+            0 0 5px rgba(198, 166, 106, 0.12);
+    }
+
+    50% {
+        box-shadow:
+            0 0 16px rgba(198, 166, 106, 0.45);
+    }
+
+}
+
+
+/* Golden hover effect */
+
+.office-hotspot:hover,
+.office-hotspot:focus-visible {
+
+    animation: none;
+
+    border-color: rgba(235, 205, 130, 0.8);
+
+    background: rgba(255, 220, 150, 0.08);
+
+    box-shadow:
+        0 0 25px rgba(235, 205, 130, 0.7),
+        inset 0 0 15px rgba(235, 205, 130, 0.15);
+
+    outline: none;
+}
+
+
+/* Object speech clouds */
+
+.object-label {
+    position: absolute;
+
+    bottom: calc(100% + 15px);
+    left: 50%;
+
+    transform: translate(-50%, 8px);
+
+    width: max-content;
+    max-width: 220px;
+
+    padding: 10px 18px;
+
+    font-size: 13px;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.3s,
+        transform 0.3s;
+}
+
+.object-label::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: -10px;
+    left: 50%;
+
+    width: 8px;
+    height: 8px;
+
+    background: #294a35;
+
+    border: 1px solid #c6a66a;
+    border-radius: 50%;
+}
+
+.office-hotspot:hover .object-label,
+.office-hotspot:focus-visible .object-label {
+    opacity: 1;
+
+    transform: translate(-50%, 0);
+}
+
+
+/* Keep labels near the left edge visible */
+
+.map-hotspot .object-label,
+.treasure-hotspot .object-label {
+    left: 0;
+
+    transform: translateY(8px);
+}
+
+.map-hotspot:hover .object-label,
+.treasure-hotspot:hover .object-label,
+.map-hotspot:focus-visible .object-label,
+.treasure-hotspot:focus-visible .object-label {
+    transform: translateY(0);
+}
+
+
+/* Exploration instruction */
+
+#exploreHint {
+    position: absolute;
+
+    bottom: 3%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 13px;
+
+    z-index: 15;
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+}
+
+
+/* ===================================
+   12. PORTFOLIO OVERLAY
+=================================== */
+
+#portfolioOverlay {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+
+    margin: 0;
+    padding: 25px;
+
+    border: none;
+
+    background: transparent;
+
+    overflow-y: auto;
+}
+
+#portfolioOverlay[open] {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+}
+
+#portfolioOverlay::backdrop {
+    background: rgba(25, 22, 16, 0.72);
+
+    backdrop-filter: blur(6px);
+}
+
+#portfolioPanel {
+    position: relative;
+
+    width: min(1000px, 94vw);
+    max-height: 88vh;
+
+    padding: 65px 35px 25px;
+
+    border: 6px double #98764c;
+    border-radius: 8px;
+
+    background: radial-gradient(
+        ellipse at center,
+        #fff2d5,
+        #dcc39b
+    );
+
+    color: #493722;
+
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, 0.5);
+
+    overflow-y: auto;
+
+    transform-origin: center center;
+}
+
+#closePortfolio {
+    position: absolute;
+
+    top: 12px;
+    right: 15px;
+
+    padding: 8px 16px;
+
+    font-size: 12px;
+
+    z-index: 5;
+}
+
+
+/* ===================================
+   13. PORTFOLIO TYPOGRAPHY
+=================================== */
+
+.section-kicker {
+    text-align: center;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    color: #806747;
+
+    text-transform: uppercase;
+
+    margin-bottom: 12px;
+}
+
+.section-title {
+    text-align: center;
+
+    font-size: clamp(25px, 4vw, 44px);
+
+    font-weight: normal;
+
+    line-height: 1.15;
+
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    text-align: center;
+
+    font-size: 15px;
+    font-style: italic;
+
+    color: #806747;
+
+    margin-bottom: 24px;
+}
+
+.section-divider {
+    border: none;
+
+    border-top: 3px double #a58b65;
+
+    margin: 18px 0 25px;
+}
+
+.content-heading {
+    font-size: clamp(22px, 3vw, 32px);
+
+    font-weight: normal;
+
+    margin-bottom: 18px;
+}
+
+.portfolio-paragraph {
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    margin-bottom: 18px;
+}
+
+.content-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 18px;
+}
+
+.content-card {
+    background: rgba(255, 249, 231, 0.55);
+
+    border: 1px solid #bca17a;
+    border-radius: 5px;
+
+    padding: 20px;
+}
+
+.content-card h3 {
+    font-size: 19px;
+
+    color: #345b40;
+
+    margin-bottom: 10px;
+}
+
+.content-card p {
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+.portfolio-note {
+    margin-top: 20px;
+
+    font-size: 14px;
+
+    font-style: italic;
+
+    line-height: 1.7;
+
+    color: #806747;
+}
+
+
+/* Profile portrait */
+
+.profile-layout {
+    display: grid;
+
+    grid-template-columns: 0.7fr 1.3fr;
+
+    gap: 30px;
+
+    align-items: center;
+}
+
+.profile-image {
+    width: 100%;
+
+    max-height: 300px;
+
+    object-fit: contain;
+
+    filter:
+        saturate(0.85)
+        brightness(0.97);
+}
+
+
+/* ===================================
+   14. DISTINCT SECTION DESIGNS
+=================================== */
+
+
+/* Leather-bound personal journal */
+
+#portfolioPanel.profile-theme {
+    border: 12px solid #694936;
+
+    border-left: 22px solid #513727;
+
+    box-shadow:
+        inset 0 0 25px rgba(110, 78, 40, 0.2),
+        0 20px 70px rgba(0, 0, 0, 0.5);
+}
+
+
+/* Literary collection */
+
+#portfolioPanel.books-theme {
+    border: 12px solid #294a35;
+
+    border-left: 22px solid #203e2c;
+}
+
+.books-theme .content-card {
+    border-left: 7px solid #345b40;
+}
+
+
+/* Adventure records */
+
+#portfolioPanel.adventures-theme {
+    background: radial-gradient(
+        ellipse at center,
+        #f5e6be,
+        #c5a477
+    );
+
+    border: 4px dashed #947347;
+}
+
+.adventures-theme .content-card {
+    border: 1px dashed #947347;
+}
+
+
+/* Treasure chest records */
+
+#portfolioPanel.secrets-theme {
+    border: 10px solid #62432c;
+
+    outline: 3px solid #c6a66a;
+
+    box-shadow:
+        0 0 40px rgba(198, 166, 106, 0.6),
+        0 20px 70px rgba(0, 0, 0, 0.5);
+}
+
+.secrets-theme .content-card {
+    border: 2px double #b49560;
+}
+
+
+/* ===================================
+   15. PAGE NAVIGATION
+=================================== */
+
+.page-navigation {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 28px;
+    padding-top: 18px;
+
+    border-top: 1px solid #bca17a;
+}
+
+.page-navigation button {
+    padding: 9px 18px;
+
+    font-size: 12px;
+}
+
+#pageNumber {
+    font-size: 12px;
+
+    color: #806747;
+
+    font-style: italic;
+}
+
+
+/* ===================================
+   16. SMALLER SCREENS
+=================================== */
+
+@media (max-width: 650px) {
+
+    #officeWelcome {
+        left: 60%;
+
+        width: 200px;
+
+        font-size: 11px;
+    }
+
+    #portfolioOverlay {
+        padding: 10px;
+    }
+
+    #portfolioPanel {
+        padding: 60px 18px 20px;
+    }
+
+    .content-grid,
+    .profile-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-image {
+        max-height: 180px;
+    }
+
+    .portfolio-paragraph {
+        font-size: 14px;
+    }
+
+    .content-card {
+        padding: 14px;
+    }
+
+    .object-label {
+        font-size: 10px;
+
+        max-width: 130px;
+
+        white-space: normal;
+    }
+
+    .page-navigation button {
+        padding: 8px 10px;
+
+        font-size: 10px;
+    }
+
+}
+
+
+/* ===================================
+   PERMANENT GOLDEN OBJECT GLOW
+=================================== */
+
+@keyframes objectInvitation {
+
+    0%, 100% {
+        border-color: rgba(235, 205, 130, 0.55);
+        box-shadow:
+            0 0 12px rgba(235, 205, 130, 0.45),
+            inset 0 0 8px rgba(235, 205, 130, 0.1);
+    }
+
+    50% {
+        border-color: rgba(235, 205, 130, 0.9);
+        box-shadow:
+            0 0 24px rgba(235, 205, 130, 0.75),
+            inset 0 0 15px rgba(235, 205, 130, 0.2);
+    }
+
+}
+
+
+/* ===================================
+   OPEN BOOK AND PERSONAL JOURNAL
+=================================== */
+
+.book-spread {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    min-height: 420px;
+
+    background: #f5e6c7;
+
+    border-radius: 5px 12px 12px 5px;
+
+    perspective: 1800px;
+
+    box-shadow: 0 10px 25px #49372255;
+}
+
+.book-leaf {
+    position: relative;
+
+    padding: 30px;
+
+    min-width: 0;
+
+    background: linear-gradient(
+        100deg,
+        #e4cda4,
+        #fff1d4 12%,
+        #f8e9cb 90%,
+        #d5bb91
+    );
+}
+
+.book-leaf:first-child {
+    border-right: 4px solid #b49a72;
+
+    box-shadow: inset -12px 0 20px #62432c20;
+}
+
+.book-leaf:last-child {
+    transform-origin: left center;
+
+    box-shadow: inset 12px 0 20px #62432c20;
+}
+
+.book-cover-image {
+    display: block;
+
+    width: auto;
+    max-width: 95%;
+    height: 340px;
+
+    object-fit: contain;
+
+    margin: 10px auto;
+
+    border-radius: 3px;
+
+    box-shadow: 7px 10px 18px #49372255;
+}
+
+.book-description {
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+
+    gap: 18px;
+}
+
+.book-description h2 {
+    font-size: 27px;
+    font-weight: normal;
+}
+
+.book-description p {
+    line-height: 1.8;
+}
+
+.book-series {
+    color: #806747;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+}
+
+.book-number {
+    text-align: center;
+
+    font-size: 12px;
+    font-style: italic;
+
+    color: #806747;
+
+    margin-top: 18px;
+}
+
+
+/* Closed book used during entrance */
+
+.closed-book {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 30;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 20px;
+
+    background: radial-gradient(
+        ellipse,
+        #416b48,
+        #203e2c
+    );
+
+    border: 8px double #c6a66a;
+    border-radius: 5px 12px 12px 5px;
+
+    color: #e8d2a0;
+
+    transform-origin: left center;
+
+    backface-visibility: hidden;
+}
+
+.closed-book h2 {
+    font-size: clamp(25px, 4vw, 42px);
+
+    font-weight: normal;
+    text-align: center;
+}
+
+.closed-book p {
+    font-style: italic;
+}
+
+.closed-book-decoration {
+    font-size: 65px;
+}
+
+
+/* ===================================
+   PERSONAL JOURNAL
+=================================== */
+
+.journal-spread {
+    font-family: "Bradley Hand", "Segoe Print", Georgia, serif;
+}
+
+.journal-portrait {
+    display: block;
+
+    height: 240px;
+    max-width: 90%;
+
+    object-fit: contain;
+
+    margin: 10px auto;
+
+    filter: saturate(0.75);
+}
+
+.journal-signature {
+    font-size: 27px;
+    font-style: italic;
+
+    color: #294a35;
+
+    text-align: right;
+
+    margin-top: 25px;
+}
+
+.journal-details {
+    margin-top: 20px;
+
+    padding-top: 15px;
+
+    border-top: 1px solid #b49a72;
+
+    line-height: 2;
+
+    font-size: 14px;
+}
+
+.journal-entry {
+    font-size: 16px;
+
+    line-height: 2;
+
+    margin-bottom: 20px;
+}
+
+.journal-entry h3 {
+    font-size: 20px;
+
+    color: #294a35;
+
+    margin-bottom: 8px;
+}
+
+.journal-date {
+    font-size: 12px;
+
+    color: #806747;
+
+    font-style: italic;
+
+    margin-bottom: 20px;
+}
+
+
+/* ===================================
+   EXPEDITION MAP
+=================================== */
+
+#portfolioPanel.adventures-theme {
+    width: min(1200px, 95vw);
+
+    padding: 55px 20px 20px;
+
+    background: #cbb18a;
+
+    border: 5px double #947347;
+}
+
+.expedition-map {
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 16 / 9;
+
+    min-height: 350px;
+
+    background-image:
+        url("./assets/adventures/adventure-map.jpg");
+
+    background-size: 100% 100%;
+    background-position: center;
+
+    border: 2px solid #947347;
+
+    border-radius: 5px;
+
+    box-shadow: 0 8px 20px #49372255;
+
+    perspective: 1000px;
+}
+
+.map-trail {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+}
+
+.map-location {
+    position: absolute;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 3;
+}
+
+.map-pin {
+    display: block;
+
+    width: 25px;
+    height: 25px;
+
+    background: radial-gradient(
+        circle at 35% 30%,
+        #fff0b2,
+        #b78a39
+    );
+
+    border: 2px solid #fff0ce;
+
+    border-radius: 50% 50% 50% 0;
+
+    transform: rotate(-45deg);
+
+    cursor: pointer;
+
+    box-shadow: 0 0 15px #e7c77c;
+}
+
+.map-pin:hover,
+.map-pin:focus-visible {
+    box-shadow: 0 0 25px #fff0b2;
+
+    background: #e7c77c;
+}
+
+.expedition-cloud {
+    position: absolute;
+
+    bottom: 45px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 215px;
+
+    font-size: 12px;
+
+    z-index: 10;
+
+    display: none;
+}
+
+.expedition-cloud.visible {
+    display: block;
+}
+
+.expedition-cloud strong {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #f5d797;
+}
+
+.expedition-cloud::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: -7px;
+    left: calc(50% - 6px);
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+
+    background: #294a35;
+
+    border: 1px solid #c6a66a;
+}
+
+.map-location.active {
+    z-index: 12;
+}
+
+.map-location-name {
+    position: absolute;
+
+    top: 35px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: max-content;
+
+    padding: 5px 10px;
+
+    font-size: 11px;
+}
+
+.map-instruction {
+    width: fit-content;
+
+    margin: 15px auto 0;
+
+    font-size: 12px;
+}
+
+
+/* ===================================
+   TREASURE CHEST MEMORY COLLECTION
+=================================== */
+
+#portfolioPanel.secrets-theme {
+    background: radial-gradient(
+        ellipse,
+        #8a6545,
+        #49301f
+    );
+
+    border: 10px solid #49301f;
+
+    color: #f5e6c7;
+}
+
+.secrets-theme .section-kicker,
+.secrets-theme .section-subtitle {
+    color: #e1c394;
+}
+
+.memory-board {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 30px;
+
+    padding: 25px 15px;
+}
+
+.memory-photo {
+    position: relative;
+
+    width: 145px;
+
+    padding: 10px 10px 20px;
+
+    background: #fff2d6;
+
+    border: none;
+
+    cursor: pointer;
+
+    box-shadow: 4px 7px 15px #0006;
+
+    transform: rotate(var(--tilt));
+
+    transition:
+        transform 0.35s,
+        box-shadow 0.35s;
+}
+
+.memory-photo:hover,
+.memory-photo:focus-visible {
+    transform: rotate(0deg) scale(1.12);
+
+    box-shadow: 0 0 25px #e7c77c88;
+
+    z-index: 10;
+}
+
+.memory-photo img {
+    display: block;
+
+    width: 100%;
+    height: 145px;
+
+    object-fit: contain;
+
+    background: #e8dbc1;
+}
+
+.memory-photo span {
+    display: block;
+
+    margin-top: 12px;
+
+    font-family: "Bradley Hand", Georgia, serif;
+
+    font-size: 14px;
+
+    color: #493722;
+}
+
+.memory-description {
+    max-width: 600px;
+
+    margin: 20px auto;
+
+    padding: 20px 25px;
+}
+
+.memory-description h3 {
+    margin-bottom: 10px;
+
+    color: #f5d797;
+}
+
+
+/* ===================================
+   CONFIDENTIAL LETTERS
+=================================== */
+
+.letter-collection {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 25px;
+
+    padding: 20px;
+}
+
+.secret-envelope {
+    position: relative;
+
+    width: 190px;
+    height: 120px;
+
+    background: #d8bc8b;
+
+    border: 1px solid #a58b65;
+
+    border-radius: 3px;
+
+    cursor: pointer;
+
+    box-shadow: 5px 8px 15px #0005;
+
+    overflow: hidden;
+
+    transition: transform 0.3s;
+}
+
+.secret-envelope::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: #eddbb8;
+
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+}
+
+.secret-envelope:hover {
+    transform: translateY(-8px) rotate(-2deg);
+}
+
+.wax-seal {
+    position: absolute;
+
+    left: 50%;
+    top: 45%;
+
+    transform: translate(-50%, -50%);
+
+    width: 32px;
+    height: 32px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: #803a32;
+
+    border: 2px solid #a45545;
+
+    color: #e5bd8b;
+
+    font-family: Georgia, serif;
+
+    box-shadow: 2px 3px 5px #0004;
+}
+
+.envelope-label {
+    position: absolute;
+
+    bottom: 10px;
+    left: 0;
+
+    width: 100%;
+
+    font-family: Georgia, serif;
+    font-style: italic;
+
+    color: #594326;
+}
+
+.secret-letter {
+    max-width: 650px;
+
+    margin: 15px auto;
+
+    padding: 25px;
+
+    background: #f5e6c7;
+
+    color: #493722;
+
+    border: 1px solid #b49a72;
+
+    line-height: 1.8;
+
+    box-shadow: 0 8px 20px #0004;
+}
+
+.secret-letter h3 {
+    color: #294a35;
+
+    margin-bottom: 12px;
+}
+
+.secrets-theme #pageNumber {
+    color: #e8d2a0;
+}
+
+
+/* ===================================
+   SMALLER SCREENS
+=================================== */
+
+@media (max-width: 650px) {
+
+    .book-spread {
+        grid-template-columns: 1fr;
+    }
+
+    .book-leaf {
+        padding: 20px;
+    }
+
+    .book-leaf:first-child {
+        border-right: none;
+        border-bottom: 2px solid #b49a72;
+    }
+
+    .book-cover-image {
+        height: 240px;
+    }
+
+    .memory-photo {
+        width: 110px;
+    }
+
+    .memory-photo img {
+        height: 110px;
+    }
+
+    .memory-board {
+        gap: 15px;
+    }
+
+    .expedition-cloud {
+        width: 140px;
+
+        font-size: 10px;
+
+        padding: 10px;
+    }
+
+    .map-location-name {
+        font-size: 9px;
+    }
+
+}
+
+
+/* =========================================
+   FINAL INTERACTION IMPROVEMENTS
+========================================= */
+
+
+/* =========================================
+   1. LARGER LITERATURE BOOK COVERS
+========================================= */
+
+.books-theme .book-spread {
+    grid-template-columns: 1.1fr 0.9fr;
+    min-height: 490px;
+}
+
+.books-theme .book-leaf:first-child {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.books-theme .book-cover-image {
+    width: 100%;
+    max-width: 100%;
+    height: clamp(280px, 49vh, 490px);
+    object-fit: contain;
+    margin: 0 auto;
+    box-shadow: none;
+}
+
+.books-theme .book-number {
+    margin-top: 12px;
+}
+
+.books-theme .book-description {
+    padding: 30px;
+}
+
+
+/* =========================================
+   2. FULL-SCREEN CONFIDENTIAL LETTER
+========================================= */
+
+.letter-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    background: rgba(25, 18, 12, 0.82);
+    backdrop-filter: blur(8px);
+
+    overflow: hidden;
+}
+
+.flying-letter {
+    position: fixed;
+
+    display: flex;
+    flex-direction: column;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #fff3d6,
+            #dfc397
+        );
+
+    color: #493722;
+
+    border: 7px double #a58b65;
+    border-radius: 5px;
+
+    box-shadow:
+        inset 0 0 70px #94734744,
+        0 20px 70px #0008;
+
+    overflow: hidden;
+}
+
+.letter-inner {
+    width: min(800px, 85%);
+
+    margin: auto;
+
+    padding: 40px 0;
+
+    overflow-y: auto;
+}
+
+.letter-masthead {
+    text-align: center;
+
+    font-size: 12px;
+    letter-spacing: 4px;
+
+    color: #947347;
+
+    margin-bottom: 25px;
+}
+
+.letter-emblem {
+    font-size: 50px;
+    text-align: center;
+
+    color: #947347;
+
+    margin-bottom: 20px;
+}
+
+.flying-letter h2 {
+    font-family: Georgia, serif;
+
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: normal;
+
+    color: #294a35;
+
+    text-align: center;
+
+    margin-bottom: 30px;
+}
+
+.letter-message {
+    font-family: "Bradley Hand", Georgia, serif;
+
+    font-size: clamp(17px, 2vw, 25px);
+
+    line-height: 1.9;
+}
+
+.letter-signature {
+    margin-top: 35px;
+
+    text-align: right;
+
+    font-family: "Bradley Hand", Georgia, serif;
+    font-size: 25px;
+    font-style: italic;
+
+    color: #294a35;
+}
+
+.letter-next {
+    display: block;
+
+    margin: 35px auto 0;
+
+    padding: 12px 30px;
+}
+
+
+/* Animated envelope flap */
+
+.secret-envelope {
+    perspective: 800px;
+}
+
+.secret-envelope::before {
+    transition: transform 0.55s ease;
+
+    transform-origin: top center;
+
+    backface-visibility: visible;
+}
+
+.secret-envelope.envelope-open::before {
+    transform: rotateX(165deg);
+}
+
+.secret-envelope .wax-seal {
+    transition: opacity 0.3s;
+}
+
+.secret-envelope.envelope-open .wax-seal {
+    opacity: 0;
+}
+
+
+/* =========================================
+   3. ENLARGED CHARACTER MEMORIES
+========================================= */
+
+.memory-stage {
+    position: fixed;
+    inset: 0;
+
+    z-index: 100;
+
+    background:
+        radial-gradient(
+            ellipse,
+            #806044,
+            #382519
+        );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 45px;
+
+    overflow-y: auto;
+}
+
+.memory-detail-layout {
+    width: min(1100px, 95vw);
+
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+
+    align-items: center;
+
+    gap: 60px;
+}
+
+.enlarged-memory-photo {
+    position: relative;
+
+    padding: 20px 20px 30px;
+
+    background: #fff0ce;
+
+    box-shadow: 10px 15px 35px #0007;
+
+    transform-origin: center;
+}
+
+.enlarged-memory-photo img {
+    display: block;
+
+    width: 100%;
+    height: min(55vh, 500px);
+
+    object-fit: contain;
+
+    background: #e8dbc1;
+}
+
+.enlarged-memory-photo h2 {
+    font-family: "Bradley Hand", Georgia, serif;
+
+    font-size: 25px;
+    font-weight: normal;
+
+    text-align: center;
+
+    color: #493722;
+
+    margin-top: 20px;
+}
+
+.memory-detail-information {
+    display: flex;
+    flex-direction: column;
+
+    gap: 25px;
+}
+
+.large-memory-cloud {
+    padding: 35px;
+
+    border-radius: 45px;
+
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+.large-memory-cloud h2 {
+    font-size: 30px;
+
+    font-weight: normal;
+
+    color: #f5d797;
+
+    margin-bottom: 20px;
+}
+
+.memory-return {
+    align-self: center;
+
+    padding: 12px 25px;
+}
+
+
+/* =========================================
+   4. CRINKLED PARCHMENT MAP
+========================================= */
+
+.expedition-map {
+    isolation: isolate;
+
+    transform-style: preserve-3d;
+}
+
+.map-paper-surface {
+    position: absolute;
+    inset: 0;
+
+    z-index: 0;
+
+    pointer-events: none;
+
+    border-radius: inherit;
+}
+
+.map-crease {
+    position: absolute;
+
+    height: 100%;
+    width: 100%;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    mix-blend-mode: multiply;
+}
+
+.map-crease-one {
+    background: linear-gradient(
+        115deg,
+        transparent 15%,
+        #49372299 25%,
+        #fff8dcaa 26%,
+        transparent 39%,
+        #49372288 52%,
+        #fff8dcbb 53%,
+        transparent 68%
+    );
+}
+
+.map-crease-two {
+    background: linear-gradient(
+        25deg,
+        transparent 20%,
+        #49372288 32%,
+        #fff8dcaa 33%,
+        transparent 46%,
+        #49372299 65%,
+        #fff8dcbb 66%,
+        transparent 80%
+    );
+}
+
+.map-crease-three {
+    background: linear-gradient(
+        155deg,
+        transparent 12%,
+        #49372288 22%,
+        #fff8dcaa 23%,
+        transparent 40%,
+        #49372288 75%,
+        #fff8dcaa 76%,
+        transparent 90%
+    );
+}
+
+.map-trail {
+    z-index: 1;
+}
+
+.map-location {
+    z-index: 3;
+}
+
+
+/* =========================================
+   RESPONSIVE ADJUSTMENTS
+========================================= */
+
+@media (max-width: 650px) {
+
+    .books-theme .book-spread {
+        grid-template-columns: 1fr;
+    }
+
+    .books-theme .book-cover-image {
+        height: 330px;
+    }
+
+    .memory-stage {
+        display: block;
+        padding: 25px;
+    }
+
+    .memory-detail-layout {
+        width: 100%;
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .enlarged-memory-photo img {
+        height: 260px;
+    }
+
+    .large-memory-cloud {
+        padding: 25px;
+        font-size: 15px;
+    }
+
+    .large-memory-cloud h2 {
+        font-size: 23px;
+    }
+
+    .letter-inner {
+        width: 85%;
+        padding: 25px 0;
+    }
+
+}
+
+
+/* =========================================
+   STORYBOOK AND ANTIQUE SCROLL UPDATE
+========================================= */
+
+
+/* =========================================
+   1. WELCOME BANNER OVER GERONIMO'S FEET
+========================================= */
+
+.character-container {
+    z-index: 2;
+}
+
+.welcome-text {
+    bottom: 20%;
+    z-index: 5;
+}
+
+.paper-banner {
+    position: relative;
+    z-index: 6;
+}
+
+
+/* =========================================
+   2. STORYBOOK PAGE TURN
+========================================= */
+
+#intro {
+    transform-origin: left center;
+    backface-visibility: hidden;
+}
+
+.storybook-edge {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent 45%,
+        rgba(255, 240, 206, 0.15) 70%,
+        rgba(255, 240, 206, 0.65) 95%,
+        rgba(90, 65, 40, 0.5) 100%
+    );
+
+    opacity: 0;
+
+    pointer-events: none;
+    z-index: 40;
+}
+
+
+/* =========================================
+   3. ANTIQUE SCROLL MAP
+========================================= */
+
+.scroll-wrapper {
+    position: relative;
+
+    width: calc(100% - 44px);
+    margin: 25px auto;
+
+    overflow: visible;
+
+    perspective: 1500px;
+}
+
+.scroll-wrapper .expedition-map {
+    width: 100%;
+    margin: 0;
+
+    border-radius: 0;
+
+    box-shadow:
+        inset 0 0 30px rgba(90, 60, 30, 0.2),
+        0 10px 25px rgba(73, 55, 34, 0.3);
+}
+
+
+/* Rolled parchment edges */
+
+.scroll-roller {
+    position: absolute;
+
+    top: -12px;
+    bottom: -12px;
+
+    width: 34px;
+
+    border: 1px solid #947347;
+    border-radius: 8px;
+
+    background: linear-gradient(
+        90deg,
+        #80613d 0%,
+        #b79867 12%,
+        #e6cea2 35%,
+        #f8e9c7 48%,
+        #d4b482 70%,
+        #947347 90%,
+        #62482e 100%
+    );
+
+    box-shadow:
+        5px 5px 12px rgba(73, 55, 34, 0.45);
+
+    z-index: 20;
+    pointer-events: none;
+}
+
+.scroll-roller-left {
+    left: 0;
+    transform: translateX(-50%);
+}
+
+.scroll-roller-right {
+    left: 100%;
+    transform: translateX(-50%);
+}
+
+
+/* Wooden golden end caps */
+
+.scroll-roller::before,
+.scroll-roller::after {
+    content: "";
+
+    position: absolute;
+
+    left: -6px;
+    right: -6px;
+
+    height: 13px;
+
+    border: 1px solid #80613d;
+    border-radius: 50%;
+
+    background: linear-gradient(
+        180deg,
+        #f0d49a,
+        #b18a4e,
+        #80613d
+    );
+
+    box-shadow: 0 3px 5px #49372255;
+}
+
+.scroll-roller::before {
+    top: -5px;
+}
+
+.scroll-roller::after {
+    bottom: -5px;
+}
+
+
+/* Mobile adjustments */
+
+@media (max-width: 650px) {
+
+    .welcome-text {
+        bottom: 12%;
+    }
+
+    .scroll-wrapper {
+        width: calc(100% - 24px);
+    }
+
+    .scroll-roller {
+        width: 20px;
+    }
+
+    .scroll-roller::before,
+    .scroll-roller::after {
+        left: -3px;
+        right: -3px;
+        height: 9px;
+    }
+
+}
+
+
+
+/* =========================================
+   CINEMATIC STORYBOOK TRANSITION
+========================================= */
+
+.storybook-stage {
+    position: fixed;
+    inset: 0;
+
+    z-index: 9;
+
+    background: radial-gradient(
+        ellipse at center,
+        #967650,
+        #39291d
+    );
+
+    pointer-events: none;
+}
+
+#intro,
+#office {
+    backface-visibility: hidden;
+}
+
+.storybook-edge {
+    background: linear-gradient(
+        90deg,
+        transparent 50%,
+        rgba(255, 240, 206, 0.15) 75%,
+        rgba(255, 240, 206, 0.55) 95%,
+        rgba(90, 65, 40, 0.4) 100%
+    );
+}
+
+
+/* Prevent the map from flashing before unrolling */
+
+.adventures-theme .scroll-wrapper {
+    visibility: hidden;
+}
+
+
+
